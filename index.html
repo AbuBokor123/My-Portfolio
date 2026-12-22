@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Personal developer portfolio of Abu Bokor — Full-Stack Web Developer & CS Student specializing in Python, Django, and Machine Learning."
+  />
+  <title>Abu Bokor — Full-Stack Web Developer &amp; CS Student</title>
+
+  <!-- Google Fonts: Inter (UI & body) + JetBrains Mono (code accents & badges) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!--
+    Prevent theme flash (FOUC) on initial page load:
+    Apply the saved theme (or system preference) before the page renders.
+  -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <!-- Pure CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header id="navbar" class="site-header">
+    <div class="container navbar-inner">
+      <!-- Brand / Logo -->
+      <a href="#hero" class="brand-logo">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Abu <span class="brand-accent">Bokor</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="desktop-nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle, Download CV, Mobile Menu Button -->
+      <div class="header-actions">
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle color theme"
+          class="icon-btn"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg
+            id="icon-sun"
+            class="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg
+            id="icon-moon"
+            class="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+        </button>
+
+        <!-- Download CV Button (Navbar) — Replace assets/resume.pdf with your real CV -->
+        <a href="assets/resume.pdf" download="Abu_Bokor_CV.pdf" class="nav-cv-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            />
+          </svg>
+          Download CV
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="icon-btn mobile-menu-btn"
+        >
+          <!-- Hamburger icon -->
+          <svg
+            id="icon-menu-open"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- Close icon -->
+          <svg
+            id="icon-menu-close"
+            class="hidden"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <nav aria-label="Mobile Navigation" class="mobile-nav">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#education" class="mobile-nav-link">Education</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-cv-wrap">
+          <!-- Replace assets/resume.pdf with your real CV -->
+          <a href="assets/resume.pdf" download="Abu_Bokor_CV.pdf" class="mobile-cv-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+            Download CV
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         1. HERO SECTION
+         ===================================================================== -->
+    <section id="hero" class="hero-section">
+      <!-- Subtle decorative glow -->
+      <div aria-hidden="true" class="hero-glow"></div>
+
+      <div class="container">
+        <div class="hero-grid-layout">
+          <!-- Hero Copy -->
+          <div class="hero-copy">
+            <!-- Location pill -->
+            <div class="status-pill">
+              <span class="status-dot-wrap">
+                <span class="status-dot-ping"></span>
+                <span class="status-dot"></span>
+              </span>
+              Sylhet, Bangladesh
+            </div>
+
+            <!-- Role / Title -->
+            <p class="hero-role">
+              <span class="hero-role-prefix" aria-hidden="true"></span>
+              <span class="hero-role-wrap">
+                <span id="hero-role-text">Full-Stack Web Developer (Python &amp; Django)</span><span class="hero-role-cursor" aria-hidden="true"></span>
+              </span>
+            </p>
+
+            <!-- Headline -->
+            <h1 class="hero-title">
+              Hi, I&rsquo;m <span class="hero-title-accent">Abu Bokor</span>.
+            </h1>
+
+            <!-- Short Intro / Tagline -->
+            <p class="hero-description">
+              I build clean, full-stack web applications with Python and Django, integrate machine
+              learning models, and focus on writing straightforward, well-understood code from the
+              ground up.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                View My Work
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+
+              <!-- Replace assets/resume.pdf with your real CV -->
+              <a href="assets/resume.pdf" download="Abu_Bokor_CV.pdf" class="btn btn-ghost">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+                Download CV
+              </a>
+            </div>
+          </div>
+
+          <!-- Minimal Developer Profile Card (Code Window Visual) -->
+          <div class="hero-visual">
+            <div class="code-window">
+              <!-- Window Header -->
+              <div class="code-window-header">
+                <div class="window-dots">
+                  <span class="window-dot window-dot--red"></span>
+                  <span class="window-dot window-dot--yellow"></span>
+                  <span class="window-dot window-dot--green"></span>
+                </div>
+                <span class="code-filename">developer.py</span>
+              </div>
+
+              <!-- Code Content -->
+              <pre class="code-block"><code><span class="code-kw">class</span> <span class="code-cls">Developer</span>:
+    <span class="code-comment">"""Full-Stack Web Developer &amp; CS Student"""</span>
+
+    name = <span class="code-str">"Abu Bokor"</span>
+    location = <span class="code-str">"Sylhet, Bangladesh"</span>
+    university = <span class="code-str">"North East University Bangladesh"</span>
+    core_stack = [
+        <span class="code-str">"Python"</span>, <span class="code-str">"Django"</span>,
+        <span class="code-str">"JavaScript"</span>, <span class="code-str">"scikit-learn"</span>
+    ]
+
+    <span class="code-kw">def</span> <span class="code-fn">build</span>(self):
+        <span class="code-kw">return</span> <span class="code-str">"Clean, maintainable &amp; well-understood."</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. ABOUT ME SECTION
+         ===================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">01. About Me</p>
+          <h2 class="section-title">Hands-on engineering with clean, well-understood code.</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Portrait + Bio Row -->
+          <div class="about-top reveal">
+            <!-- Full Passport-Size Profile Photo -->
+            <div class="about-photo-col">
+              <div class="about-photo-wrap">
+                <div class="about-photo-frame">
+                  <img
+                    src="assets/profile.jpg"
+                    alt="Abu Bokor — Full-Stack Web Developer &amp; CS Student"
+                    class="about-photo"
+                    width="216"
+                    height="288"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Professional Bio -->
+            <div class="about-bio">
+              <p>
+                I am a B.Sc. in Computer Science &amp; Engineering student at
+                <strong>North East University Bangladesh</strong> and a software developer focused on
+                full-stack web development with <strong>Python</strong> and <strong>Django</strong>,
+                applied machine learning with <strong>scikit-learn</strong>, and core computer science
+                fundamentals.
+              </p>
+              <p>
+                I take a hands-on, iterative approach to engineering—breaking down algorithms
+                step-by-step and keeping my codebase clean, maintainable, and easy to explain.
+              </p>
+
+              <div class="about-meta">
+                <span class="about-meta-item">B.Sc. CSE &bull; NEUB</span>
+                <span class="about-meta-item">Sylhet, Bangladesh</span>
+                <span class="about-meta-item">Python &bull; Django &bull; ML</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Pillars / Roles -->
+          <div class="pillars-grid reveal">
+            <article class="pillar-card pillar-card--brand">
+              <div class="pillar-header">
+                <div class="pillar-icon pillar-icon--brand" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                    />
+                  </svg>
+                </div>
+                <span class="pillar-index">01</span>
+              </div>
+              <h3 class="pillar-title">Full-Stack Web Development</h3>
+              <p class="pillar-desc">
+                Building Python and Django applications with user authentication, customer profile
+                architecture, and sandbox payment gateway integrations.
+              </p>
+              <p class="pillar-foot">Python &middot; Django &middot; Payment APIs</p>
+            </article>
+
+            <article class="pillar-card pillar-card--emerald">
+              <div class="pillar-header">
+                <div class="pillar-icon pillar-icon--emerald" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                    />
+                  </svg>
+                </div>
+                <span class="pillar-index">02</span>
+              </div>
+              <h3 class="pillar-title">Applied Machine Learning</h3>
+              <p class="pillar-desc">
+                Integrating scikit-learn models into web applications to deliver practical features
+                like automated job recommendations.
+              </p>
+              <p class="pillar-foot">scikit-learn &middot; Random Forest &middot; ML Systems</p>
+            </article>
+
+            <article class="pillar-card pillar-card--sky">
+              <div class="pillar-header">
+                <div class="pillar-icon pillar-icon--sky" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                    />
+                  </svg>
+                </div>
+                <span class="pillar-index">03</span>
+              </div>
+              <h3 class="pillar-title">Core CS Fundamentals</h3>
+              <p class="pillar-desc">
+                Step-by-step coursework implementations in Discrete-Time Signal Processing,
+                Classical Cryptography, and Software Test Estimation.
+              </p>
+              <p class="pillar-foot">DSP &middot; Cryptography &middot; Software Testing</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TECHNICAL SKILLS GRID
+         ===================================================================== -->
+    <section id="skills" class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">02. Technical Skills</p>
+          <h2 class="section-title">Technologies &amp; Core CS Foundations</h2>
+          <p class="section-subtitle">
+            Languages, frameworks, APIs, and computer science domains I work with across web
+            development, machine learning, and university coursework.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Languages -->
+          <div class="skill-card card-hover reveal">
+            <div class="skill-card-header">
+              <div class="icon-box icon-box--brand">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                  />
+                </svg>
+              </div>
+              <h3 class="skill-card-title">Languages</h3>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">HTML5</span>
+              <span class="skill-badge">CSS3</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">GNU Octave / MATLAB</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Frameworks & Libraries -->
+          <div class="skill-card card-hover reveal">
+            <div class="skill-card-header">
+              <div class="icon-box icon-box--emerald">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="skill-card-title">Frameworks &amp; Libraries</h3>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">Django</span>
+              <span class="skill-badge">social_django</span>
+              <span class="skill-badge">scikit-learn</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Tools & APIs -->
+          <div class="skill-card card-hover reveal">
+            <div class="skill-card-header">
+              <div class="icon-box icon-box--amber">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"
+                  />
+                </svg>
+              </div>
+              <h3 class="skill-card-title">Tools &amp; APIs</h3>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">VS Code</span>
+              <span class="skill-badge">Git</span>
+              <span class="skill-badge">GitHub</span>
+              <span class="skill-badge">SSLCommerz Sandbox API</span>
+              <span class="skill-badge">aamarPay Sandbox API</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Core CS & Coursework -->
+          <div class="skill-card card-hover reveal">
+            <div class="skill-card-header">
+              <div class="icon-box icon-box--sky">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  />
+                </svg>
+              </div>
+              <h3 class="skill-card-title">Core CS &amp; Coursework</h3>
+            </div>
+            <div class="skill-badges">
+              <span class="skill-badge">Discrete-Time Signal Processing</span>
+              <span class="skill-badge">Classical Cryptography</span>
+              <span class="skill-badge">Software Test Estimation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. FEATURED PROJECTS SHOWCASE
+         ===================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">03. Featured Projects</p>
+          <h2 class="section-title">Selected Engineering &amp; Coursework Projects</h2>
+          <p class="section-subtitle">
+            Full-stack web platforms, applied machine learning, discrete-time signal processing, and
+            classical cryptography implementations.
+          </p>
+        </div>
+
+        <!-- Responsive 2x2 Project Cards Grid -->
+        <div class="projects-grid">
+          <!-- Project 1: Multi-Product E-Commerce Platform -->
+          <article class="project-card card-hover reveal">
+            <div class="project-accent-bar project-accent-bar--emerald"></div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category project-category--emerald">Full-Stack E-Commerce</span>
+                <span class="project-index">In Progress &ndash; Dec 2026</span>
+              </div>
+
+              <h3 class="project-title">Multi-Product E-Commerce Platform</h3>
+
+              <p class="project-desc">
+                A full-stack e-commerce web application designed for both national and international
+                customers.
+              </p>
+
+              <ul class="project-features">
+                <li>
+                  <span class="feature-dot feature-dot--emerald"></span>
+                  <span>Customer profile architecture: account overview, order tracking, saved addresses, wishlist, currency preferences, and security settings</span>
+                </li>
+                <li>
+                  <span class="feature-dot feature-dot--emerald"></span>
+                  <span>Free Sandbox API payment gateway integration (SSLCommerz / aamarPay) for testing transactions</span>
+                </li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Django</span>
+                <span class="tech-tag">SSLCommerz Sandbox</span>
+                <span class="tech-tag">aamarPay Sandbox</span>
+              </div>
+
+              <div class="project-links">
+                <!-- TODO: Replace href with the specific repository URL when ready -->
+                <a
+                  href="https://github.com/AbuBokor123"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link-btn project-link-btn--github"
+                >
+                  <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+                <!-- TODO: Add Live Demo URL and remove data-demo-placeholder -->
+                <a
+                  href="#projects"
+                  data-demo-placeholder="Multi-Product E-Commerce Platform"
+                  class="project-link-btn project-link-btn--demo"
+                >
+                  Live Demo
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: AI-Assisted Resume Builder & Job Recommendation System -->
+          <article class="project-card card-hover reveal">
+            <div class="project-accent-bar project-accent-bar--brand"></div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category project-category--brand">Full-Stack + ML</span>
+                <span class="project-index">Nov 2025</span>
+              </div>
+
+              <h3 class="project-title">
+                AI-Assisted Resume Builder &amp; Job Recommendation System
+              </h3>
+
+              <p class="project-desc">
+                A web application that helps users build resumes, export them as PDFs, and receive
+                automated job recommendations.
+              </p>
+
+              <ul class="project-features">
+                <li>
+                  <span class="feature-dot feature-dot--brand"></span>
+                  <span>Google and LinkedIn social authentication via <code>social_django</code></span>
+                </li>
+                <li>
+                  <span class="feature-dot feature-dot--brand"></span>
+                  <span>PDF CV export directly from built resumes</span>
+                </li>
+                <li>
+                  <span class="feature-dot feature-dot--brand"></span>
+                  <span><code>scikit-learn</code> Random Forest matching model trained on a 15-job dataset (70% accuracy)</span>
+                </li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Django</span>
+                <span class="tech-tag">social_django</span>
+                <span class="tech-tag">scikit-learn</span>
+              </div>
+
+              <div class="project-links">
+                <!-- TODO: Replace href with the specific repository URL when ready -->
+                <a
+                  href="https://github.com/AbuBokor123"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link-btn project-link-btn--github"
+                >
+                  <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+                <!-- TODO: Add Live Demo URL and remove data-demo-placeholder -->
+                <a
+                  href="#projects"
+                  data-demo-placeholder="AI-Assisted Resume Builder & Job Recommendation System"
+                  class="project-link-btn project-link-btn--demo"
+                >
+                  Live Demo
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Discrete-Time Signal Processing Lab Suite -->
+          <article class="project-card card-hover reveal">
+            <div class="project-accent-bar project-accent-bar--sky"></div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category project-category--sky">Signal Processing</span>
+                <span class="project-index">July 2026</span>
+              </div>
+
+              <h3 class="project-title">Discrete-Time Signal Processing Lab Suite</h3>
+
+              <p class="project-desc">
+                A collection of university lab implementations covering foundational discrete-time
+                signals and transformations.
+              </p>
+
+              <ul class="project-features">
+                <li>
+                  <span class="feature-dot feature-dot--sky"></span>
+                  <span>Generation of Unit Impulse, Unit Step, and Ramp discrete-time signals</span>
+                </li>
+                <li>
+                  <span class="feature-dot feature-dot--sky"></span>
+                  <span>Sinusoidal, Cosine, and composite signal generation &amp; transformations</span>
+                </li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">GNU Octave</span>
+                <span class="tech-tag">MATLAB</span>
+                <span class="tech-tag">DSP</span>
+              </div>
+
+              <div class="project-links">
+                <!-- TODO: Replace href with the specific repository URL when ready -->
+                <a
+                  href="https://github.com/AbuBokor123"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link-btn project-link-btn--github"
+                >
+                  <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Classical Cryptography Implementations -->
+          <article class="project-card card-hover reveal">
+            <div class="project-accent-bar project-accent-bar--amber"></div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category project-category--amber">Classical Cryptography</span>
+                <span class="project-index">May &ndash; Oct 2026</span>
+              </div>
+
+              <h3 class="project-title">Classical Cryptography Implementations</h3>
+
+              <p class="project-desc">
+                Straightforward, line-by-line implementations of classical encryption ciphers built
+                for clarity and academic coursework.
+              </p>
+
+              <ul class="project-features">
+                <li>
+                  <span class="feature-dot feature-dot--amber"></span>
+                  <span>Playfair Cipher implementation</span>
+                </li>
+                <li>
+                  <span class="feature-dot feature-dot--amber"></span>
+                  <span>2&times;2 Hill Cipher implementation</span>
+                </li>
+                <li>
+                  <span class="feature-dot feature-dot--amber"></span>
+                  <span>3&times;3 Hill Cipher implementation</span>
+                </li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Core Algorithms</span>
+                <!-- TODO: Add implementation language tag (e.g. <span class="tech-tag">Python</span>) -->
+              </div>
+
+              <div class="project-links">
+                <!-- TODO: Replace href with the specific repository URL when ready -->
+                <a
+                  href="https://github.com/AbuBokor123"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link-btn project-link-btn--github"
+                >
+                  <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Subtle feedback banner when placeholder demo links are clicked -->
+        <div id="demo-toast" role="status" aria-live="polite" class="demo-toast"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. EDUCATION SECTION
+         ===================================================================== -->
+    <section id="education" class="section section--alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">04. Education</p>
+          <h2 class="section-title">Academic Background &amp; Relevant Coursework</h2>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <ol class="timeline">
+          <!-- University Degree -->
+          <li class="timeline-item reveal">
+            <span class="timeline-node timeline-node--active">
+              <span class="timeline-node-dot"></span>
+            </span>
+
+            <div class="timeline-card">
+              <div class="timeline-card-header">
+                <h3 class="timeline-title">B.Sc. in Computer Science &amp; Engineering</h3>
+                <!-- TODO: Add expected graduation year badge, e.g.:
+                <span class="timeline-badge timeline-badge--brand">Expected 202X</span>
+                -->
+              </div>
+              <p class="timeline-subtitle">
+                North East University Bangladesh &bull; Sylhet, Bangladesh
+              </p>
+              <p class="timeline-desc">
+                Pursuing an undergraduate degree in Computer Science &amp; Engineering with a focus
+                on full-stack software development, applied machine learning, and core computing
+                principles.
+              </p>
+              <div class="coursework-tags">
+                <span class="skill-badge">Discrete-Time Signal Processing</span>
+                <span class="skill-badge">Classical Cryptography</span>
+                <span class="skill-badge">Software Test Estimation</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CONTACT SECTION
+         ===================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">05. Get in Touch</p>
+          <h2 class="section-title">Let&rsquo;s build something meaningful together.</h2>
+        </div>
+
+        <!-- Two-Column Contact Layout -->
+        <div class="contact-grid">
+          <!-- Left Column: Direct Contact Info & Links -->
+          <div class="contact-info reveal">
+            <p class="contact-intro">
+              Interested in collaborating on a Python/Django project, discussing coursework or
+              machine learning, or reaching out about opportunities? Send an email directly or use
+              the contact form.
+            </p>
+
+            <!-- Direct Contact Cards -->
+            <div class="contact-cards">
+              <a href="mailto:bokorofficial2270@gmail.com" class="contact-card">
+                <div class="icon-box icon-box--brand">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-card-label">Email</p>
+                  <p class="contact-card-value">bokorofficial2270@gmail.com</p>
+                </div>
+              </a>
+
+              <a
+                href="https://github.com/AbuBokor123"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card"
+              >
+                <div class="icon-box icon-box--neutral">
+                  <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-card-label">GitHub</p>
+                  <p class="contact-card-value">github.com/AbuBokor123</p>
+                </div>
+              </a>
+
+              <div class="contact-card contact-card--static">
+                <div class="icon-box icon-box--emerald">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-card-label">Location</p>
+                  <p class="contact-card-value">Sylhet, Bangladesh</p>
+                </div>
+              </div>
+
+              <!-- TODO: Add your LinkedIn URL and uncomment this card:
+              <a
+                href="https://linkedin.com/in/your-linkedin-handle"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card"
+              >
+                <div class="icon-box icon-box--sky">
+                  <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-card-label">LinkedIn</p>
+                  <p class="contact-card-value">linkedin.com/in/your-linkedin-handle</p>
+                </div>
+              </a>
+              -->
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form with JS Validation -->
+          <div class="contact-form-wrap reveal">
+            <form id="contact-form" novalidate class="contact-form">
+              <!-- Form Feedback Banner (shown on successful submission) -->
+              <div id="form-success" role="status" aria-live="polite" class="form-success">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <div>
+                  <p class="form-success-title">Message validated and ready!</p>
+                  <p class="form-success-text">
+                    Thank you for reaching out. Connect a backend endpoint (e.g. Formspree or Django
+                    view) to deliver messages directly to your inbox.
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-fields">
+                <!-- Name Field -->
+                <div>
+                  <label for="name" class="form-label">
+                    Name <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Your name"
+                    aria-describedby="name-error"
+                    class="form-input"
+                  />
+                  <p id="name-error" class="field-error"></p>
+                </div>
+
+                <!-- Email Field -->
+                <div>
+                  <label for="email" class="form-label">
+                    Email <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    aria-describedby="email-error"
+                    class="form-input"
+                  />
+                  <p id="email-error" class="field-error"></p>
+                </div>
+
+                <!-- Message Field -->
+                <div>
+                  <label for="message" class="form-label">
+                    Message <span class="required-mark">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Tell me about your project, role, or idea..."
+                    aria-describedby="message-error"
+                    class="form-input form-textarea"
+                  ></textarea>
+                  <p id="message-error" class="field-error"></p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary submit-btn">
+                  Send Message
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> Abu Bokor. Built with HTML5, CSS3 &amp; Vanilla
+        JS.
+      </p>
+
+      <nav aria-label="Footer Navigation" class="footer-nav">
+        <a href="#about" class="footer-link">About</a>
+        <a href="#skills" class="footer-link">Skills</a>
+        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#education" class="footer-link">Education</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Portfolio Interactivity Script -->
+  <script src="script.js"></script>
+</body>
+</html>
